@@ -25,21 +25,9 @@
             >发布文章</el-button
           >
         </div>
-        <div class="toolbar-right">
-          <el-button plain :loading="exportingHistory" @click="exportHistory"
-            >导出当前记录</el-button
-          >
-          <span class="toolbar-label">帮助</span>
-          <el-button type="warning" plain @click="openFeatureWall"
-            >问题与新需求</el-button
-          >
-          <el-button type="warning" plain @click="openQQGroup"
-            >加入作者QQ群</el-button
-          >
-          <el-button type="danger" plain @click="openGitHubStar"
-            >⭐ GitHub Star</el-button
-          >
-        </div>
+        <el-button plain :loading="exportingHistory" @click="exportHistory"
+          >导出当前记录</el-button
+        >
       </div>
     </div>
 
@@ -934,21 +922,6 @@ export default {
       }
       this.loadRecords();
     },
-    openFeatureWall() {
-      window.open(
-        "https://hanliang97.github.io/MatrixMedia/feature-wall",
-        "_blank"
-      );
-    },
-    openQQGroup() {
-      window.open(
-        "https://qm.qq.com/cgi-bin/qm/qr?k=NLsaKNd7gqbOeW_JXNg7bRreFtcLKXmp&jump_from=webapi&authKey=Nd/DrSrJWaH+Nip9gEIGse4LdHWpLkp8bVfcKwinOk4hI8XfNTDvGf/smQgZvWHT",
-        "_blank"
-      );
-    },
-    openGitHubStar() {
-      window.open("https://github.com/hanliang97/MatrixMedia", "_blank");
-    },
     selectVideoFile() {
       // 直接弹发布弹窗，弹窗内拖入区/点击选择视频；不再先弹系统文件框
       this.$refs.localPublishRef.open();
@@ -1079,8 +1052,7 @@ export default {
   gap: 12px;
 }
 
-.toolbar-left,
-.toolbar-right {
+.toolbar-left {
   display: flex;
   align-items: center;
   flex-wrap: wrap;

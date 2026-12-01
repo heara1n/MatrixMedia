@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Removed
+- 视频管理页工具栏移除了帮助区及其外部链接。
+
+---
+
 ## [0.5.4] - 2026-05-06
 
 ### Added
