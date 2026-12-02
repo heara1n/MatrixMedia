@@ -143,8 +143,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "@/styles/variables.scss";
-
 .data-stats-page {
   padding: 14px 20px 20px;
 }
@@ -159,7 +157,7 @@ export default {
 .page-title {
   margin: 0;
   font-size: 18px;
-  color: #303133;
+  color: var(--neu-text);
 }
 
 .head-actions {
@@ -170,14 +168,14 @@ export default {
 
 .progress-text {
   font-size: 12px;
-  color: #909399;
+  color: var(--neu-muted);
 }
 
 .platform-card {
   margin-top: 12px;
-  background: #ffffff;
-  border: 1px solid $borderColor;
-  border-radius: 8px;
+  background: var(--neu-base);
+  border-radius: var(--neu-radius-panel);
+  box-shadow: var(--neu-raised);
   padding: 12px 14px;
 }
 
@@ -191,18 +189,18 @@ export default {
 .card-title {
   font-size: 14px;
   font-weight: 600;
-  color: #303133;
+  color: var(--neu-text);
 }
 
 .card-tip {
   font-size: 12px;
-  color: #909399;
+  color: var(--neu-muted);
 }
 
 .card-empty {
   padding: 40px 0;
   text-align: center;
   font-size: 13px;
-  color: #909399;
+  color: var(--neu-muted);
 }
 </style>

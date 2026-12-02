@@ -392,7 +392,7 @@ async function onGroupSortEnd() {
 .rename-tip {
   margin: 0;
   font-size: 12px;
-  color: #909399;
+  color: var(--neu-muted);
   line-height: 1.6;
 }
 

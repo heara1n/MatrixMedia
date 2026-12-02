@@ -7,6 +7,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- 全局采用新拟物（Neumorphism）样式：元素与背景同色、双向阴影分层，强调色只做文字与左色条；覆盖全部页面、弹窗与 Element UI 控件。
+- 自定义标题栏移除左上角应用图标。
+
 ### Removed
 - 视频管理页工具栏移除了帮助区及其外部链接。
 

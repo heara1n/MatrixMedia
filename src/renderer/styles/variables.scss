@@ -1,14 +1,14 @@
-// sidebar / admin shell
-$menuBg: #ffffff;
-$subMenuBg: #f5f7fa;
-$menuHover: #ecf5ff;
-$menuActiveBg: #e6f0ff;
-$menuText: #303133;
-$menuMuted: #909399;
-$pageBg: #f5f7fa;
-$cardBg: #ffffff;
-$borderColor: #e4e7ed;
-$primaryColor: #409eff;
-$dangerColor: #f56c6c;
+// sidebar / admin shell（新拟物基底：元素与背景同色，层次靠阴影）
+$menuBg: #e0e5ec;
+$subMenuBg: #e0e5ec;
+$menuHover: #d1d9e6;
+$menuActiveBg: #d1d9e6;
+$menuText: #3d4451;
+$menuMuted: #58616f;
+$pageBg: #e0e5ec;
+$cardBg: #e0e5ec;
+$borderColor: #d1d9e6;
+$primaryColor: #5a49e8;
+$dangerColor: #b83232;
 $shellHeaderHeight: 62px;
 $titleBarHeight: 30px;

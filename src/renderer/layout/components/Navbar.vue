@@ -13,7 +13,7 @@
         <el-menu-item index="/project-detail">项目详情</el-menu-item>
       </el-menu>
       <div class="account-actions">
-        <el-button type="primary" size="small" @click="showDialog = true">
+        <el-button class="neu-button" size="small" @click="showDialog = true">
           添加媒体账号
         </el-button>
       </div>
@@ -21,15 +21,17 @@
     <el-dialog
       :visible.sync="showDialog"
       title="添加媒体账号"
-      width="560px"
+      width="min(560px, calc(100% - 32px))"
+      top="clamp(24px, 10vh, 90px)"
       append-to-body
       :close-on-click-modal="false"
       :close-on-press-escape="false"
-      custom-class="add-account-dialog"
+      custom-class="add-account-dialog neu-theme neu-dialog"
     >
-      <el-form ref="form" :model="pushData" label-width="88px">
-        <el-form-item label="分组">
+      <el-form ref="form" :model="pushData" label-position="top" class="add-account-form">
+        <el-form-item label="分组" for="add-account-group">
           <el-select
+            id="add-account-group"
             ref="groupSelect"
             v-model="pushData.phone"
             filterable
@@ -38,7 +40,7 @@
             clearable
             placeholder="选择已有分组，或输入后回车新增"
             no-data-text="输入分组名称后回车新增"
-            style="width: 100%"
+            popper-class="neu-theme neu-popper"
           >
             <el-option
               v-for="name in groupOptions"
@@ -48,18 +50,24 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="账号名称">
+        <el-form-item label="账号名称" for="add-account-name">
           <el-input
+            id="add-account-name"
             v-model="pushData.accountName"
             placeholder="选填，默认与分组同名"
             maxlength="50"
           />
-          <div class="tips-content" style="margin-top: 4px">
+          <div class="field-hint">
             同一分组可添加多个同平台账号（用不同账号名称区分）；同一平台账号在多个分组请保持名称一致，登录态自动共享、不会互相挤掉线。
           </div>
         </el-form-item>
-        <el-form-item label="平台">
-          <el-select v-model="pushData.pt" placeholder="请选择平台">
+        <el-form-item label="平台" for="add-account-platform">
+          <el-select
+            id="add-account-platform"
+            v-model="pushData.pt"
+            placeholder="请选择平台"
+            popper-class="neu-theme neu-popper"
+          >
             <el-option
               v-for="item in platformOptions"
               :key="item.key"
@@ -78,8 +86,10 @@
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="showDialog = false">取消</el-button>
-        <el-button type="primary" @click="addAccount">新增</el-button>
+        <el-button class="neu-button" @click="showDialog = false">取消</el-button>
+        <el-button class="neu-button neu-button--primary" @click="addAccount">
+          新增
+        </el-button>
       </template>
     </el-dialog>
   </div>
@@ -352,14 +362,14 @@ export default {
   z-index: 1002;
   height: $shellHeaderHeight;
   border-bottom: 1px solid $borderColor;
-  background-color: #ffffff;
+  background-color: var(--neu-base);
   flex-shrink: 0;
 
   .top-right {
     display: flex;
     width: 100%;
     height: 100%;
-    background-color: #ffffff;
+    background-color: var(--neu-base);
     justify-content: space-between;
     align-items: center;
     padding-right: 20px;
@@ -397,27 +407,122 @@ export default {
   }
 }
 
-.tips-content {
-  color: #606266;
-  font-size: 13px;
-  line-height: 1.6;
-  padding: 10px 12px;
-  background-color: #f4f4f5;
-  border-radius: 4px;
+.neu-theme .navbar-header-fixed {
+  width: 100%;
+  background-color: var(--neu-base);
+  border-bottom: 0;
+  box-shadow: 0 5px 12px rgba(184, 188, 194, 0.55);
 
-  & + .tips-content {
-    margin-top: 8px;
+  .top-right {
+    max-width: var(--neu-workspace-width);
+    padding: 0 var(--neu-workspace-gutter);
+    margin: 0 auto;
+    background-color: transparent;
+  }
+
+  .main-nav ::v-deep .el-menu-item {
+    height: 40px;
+    margin-right: 8px;
+    padding: 0 18px;
+    line-height: 40px;
+    color: var(--neu-muted);
+    background: transparent;
+    border: 0;
+    border-radius: var(--neu-radius-control);
+    font-weight: 500;
+    transition: box-shadow 220ms ease, color 220ms ease;
+
+    &:hover,
+    &:focus {
+      color: var(--neu-text);
+      background-color: var(--neu-base);
+      box-shadow: var(--neu-raised-hover);
+    }
+
+    &.is-active {
+      color: var(--neu-accent-text);
+      background-color: var(--neu-base);
+      box-shadow: var(--neu-raised);
+    }
+
+    &:focus-visible {
+      outline: var(--neu-focus-ring);
+      outline-offset: 2px;
+    }
   }
 }
 
-// 小红书风控警告，红色显示
-.tips-danger {
-  color: #f56c6c;
-  background-color: #fef0f0;
+.add-account-form {
+  ::v-deep .el-form-item {
+    margin-bottom: 16px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  ::v-deep .el-form-item__label {
+    padding-bottom: 6px;
+    color: var(--neu-text);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  ::v-deep .el-select {
+    width: 100%;
+  }
+
+  ::v-deep .el-input__inner {
+    color: var(--neu-text);
+    background-color: var(--neu-base);
+    border: 0;
+    border-radius: var(--neu-radius-control);
+    box-shadow: var(--neu-recessed);
+
+    &::placeholder {
+      color: var(--neu-muted);
+    }
+
+    &:hover {
+      box-shadow: var(--neu-recessed);
+    }
+  }
+
+  ::v-deep .el-input__inner:focus,
+  ::v-deep .el-select .el-input.is-focus .el-input__inner {
+    border: 0;
+    box-shadow: var(--neu-focus-inner);
+  }
+
+  ::v-deep .el-select .el-input .el-select__caret {
+    color: var(--neu-muted);
+  }
 }
 
-// 平台下拉选项内容铺满整行，保证禁用项整行悬停都能触发 tooltip
-.platform-option-label {
-  display: block;
+.field-hint,
+.tips-content {
+  color: var(--neu-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.field-hint {
+  margin-top: 6px;
+}
+
+.tips-content {
+  padding: 10px 14px;
+  background-color: var(--neu-base);
+  border: 0;
+  border-radius: var(--neu-radius-control);
+  box-shadow: var(--neu-recessed-sm);
+
+  & + .tips-content {
+    margin-top: 10px;
+  }
+}
+
+.tips-danger {
+  color: var(--neu-danger-text);
 }
 </style>

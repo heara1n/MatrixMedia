@@ -1,5 +1,5 @@
 <template>
-  <div style="background: #f0f2f5; margin-top: -20px">
+  <div style="background: var(--neu-base); margin-top: -20px">
     <div class="wscn-http404">
       <div class="pic-404">
         <img class="pic-404__parent" :src="img_404" alt="404" />
@@ -168,7 +168,7 @@ export default {
       font-size: 32px;
       font-weight: bold;
       line-height: 40px;
-      color: #1482f0;
+      color: var(--neu-accent-text);
       opacity: 0;
       margin-bottom: 20px;
       animation-name: slideUp;
@@ -178,7 +178,7 @@ export default {
     &__headline {
       font-size: 20px;
       line-height: 24px;
-      color: #1482f0;
+      color: var(--neu-accent-text);
       opacity: 0;
       margin-bottom: 10px;
       animation-name: slideUp;
@@ -189,7 +189,7 @@ export default {
     &__info {
       font-size: 13px;
       line-height: 21px;
-      color: grey;
+      color: var(--neu-muted);
       opacity: 0;
       margin-bottom: 30px;
       animation-name: slideUp;
@@ -202,7 +202,7 @@ export default {
       float: left;
       width: 110px;
       height: 36px;
-      background: #1482f0;
+      background: var(--neu-accent);
       border-radius: 100px;
       text-align: center;
       color: #ffffff;

@@ -249,7 +249,7 @@ export default {
   display: inline-flex;
   align-items: center;
   font-size: 13px;
-  color: #606266;
+  color: var(--neu-muted);
   cursor: pointer;
 
   &.off {
@@ -273,12 +273,12 @@ export default {
 }
 
 ::v-deep .grid-line {
-  stroke: #ebeef5;
+  stroke: var(--neu-line);
   stroke-width: 1;
 }
 
 ::v-deep .axis-line {
-  stroke: #dcdfe6;
+  stroke: var(--neu-line);
   stroke-width: 1;
 }
 
@@ -288,11 +288,11 @@ export default {
 
 ::v-deep .axis-text {
   font-size: 11px;
-  fill: #909399;
+  fill: var(--neu-muted);
 }
 
 ::v-deep .platform-label {
-  fill: #606266;
+  fill: var(--neu-text);
 }
 
 .chart-tooltip {
@@ -300,10 +300,9 @@ export default {
   top: 16px;
   min-width: 160px;
   padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.98);
-  border: 1px solid #ebeef5;
-  border-radius: 6px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  background: var(--neu-base);
+  border-radius: var(--neu-radius-control);
+  box-shadow: var(--neu-raised-sm);
   font-size: 12px;
   pointer-events: none;
   z-index: 10;
@@ -311,7 +310,7 @@ export default {
 
 .tip-title {
   font-weight: 600;
-  color: #303133;
+  color: var(--neu-text);
   margin-bottom: 6px;
 }
 
@@ -319,7 +318,7 @@ export default {
   display: flex;
   align-items: center;
   line-height: 20px;
-  color: #606266;
+  color: var(--neu-text);
 }
 
 .tip-name {
@@ -328,7 +327,7 @@ export default {
 
 .tip-value {
   font-weight: 600;
-  color: #303133;
+  color: var(--neu-text);
   margin-left: 12px;
   font-variant-numeric: tabular-nums;
 }

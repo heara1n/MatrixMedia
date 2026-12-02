@@ -165,13 +165,13 @@ export default {
 .page-title {
   margin: 0;
   font-size: 18px;
-  color: #303133;
+  color: var(--neu-text);
 }
 
 .page-desc {
   margin: 6px 0 0;
   font-size: 13px;
-  color: #909399;
+  color: var(--neu-muted);
 }
 
 .head-actions {

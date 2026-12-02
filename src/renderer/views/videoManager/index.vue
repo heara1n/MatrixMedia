@@ -7,46 +7,51 @@
     <div class="page-header">
       <h1 class="page-title">视频管理</h1>
       <p class="page-desc">
-        选择视频或目录发布，也可直接把视频文件拖到本页发布；查看本地发布记录与审核状态
+        选择视频或目录发布，也可以直接把视频文件拖到这里。
       </p>
     </div>
 
-    <div class="toolbar section-card el-card is-never-shadow">
-      <div class="toolbar-inner">
-        <div class="toolbar-left">
-          <span class="toolbar-label">发布操作</span>
-          <el-button type="primary" @click="selectVideoFile"
-            >选择视频发布</el-button
-          >
-          <el-button type="primary" plain @click="openDirectoryPublish"
-            >目录发布</el-button
-          >
-          <el-button type="success" @click="openArticlePublish"
-            >发布文章</el-button
-          >
-        </div>
-        <el-button plain :loading="exportingHistory" @click="exportHistory"
-          >导出当前记录</el-button
-        >
-      </div>
+    <div class="toolbar neu-panel" role="group" aria-label="发布操作">
+      <el-button
+        class="neu-button neu-button--primary"
+        icon="el-icon-upload2"
+        @click="selectVideoFile"
+      >
+        选择视频发布
+      </el-button>
+      <el-button class="neu-button neu-button--teal" icon="el-icon-folder-opened" @click="openDirectoryPublish">
+        目录发布
+      </el-button>
+      <el-button class="neu-button neu-button--amber" icon="el-icon-edit-outline" @click="openArticlePublish">
+        发布文章
+      </el-button>
     </div>
 
     <LocalVideoPublish ref="localPublishRef" @published="loadRecords" />
     <LocalArticlePublish ref="articlePublishRef" @published="loadRecords" />
 
-    <div class="info-box">
+    <section class="history" aria-labelledby="video-history-heading">
+      <div class="history-header">
+        <h2 id="video-history-heading">本地发布记录</h2>
+        <el-button
+          class="neu-button"
+          icon="el-icon-download"
+          :loading="exportingHistory"
+          @click="exportHistory"
+        >
+          导出当前记录
+        </el-button>
+      </div>
+      <p v-if="!Object.keys(dataList).length" class="history-empty">暂无发布记录</p>
       <template v-for="(item, index) in dataList">
         <el-card
           v-if="item && item.length"
           :key="index"
-          class="section-card record-card"
+          class="record-card neu-panel"
           shadow="never"
         >
-          <div slot="header" class="card-header">
-            <span class="date-label">{{ index }}</span>
-            <span class="card-sub">本地发布记录</span>
-          </div>
-          <el-table :data="item" border style="width: 100%">
+          <h3 slot="header" class="date-label">{{ index }}</h3>
+          <el-table :data="item" class="records-table" style="width: 100%">
             <el-table-column prop="bt" label="标题" min-width="180" />
             <el-table-column prop="phone" label="发布分组" min-width="120" />
             <el-table-column label="发布进度" min-width="320">
@@ -99,44 +104,47 @@
             </el-table-column>
             <el-table-column label="操作" width="260">
               <template slot-scope="scope">
-                <el-button
-                  v-if="canGetStatus(scope.row)"
-                  type="primary"
-                  size="mini"
-                  class="mb8"
-                  :loading="isStatusLoading(scope.row)"
-                  :disabled="isStatusLoading(scope.row)"
-                  @click="handleGetStatus(scope.row)"
-                >
-                  获取状态
-                </el-button>
-                <el-popconfirm
-                  confirm-button-text="删除"
-                  cancel-button-text="取消"
-                  icon="el-icon-info"
-                  icon-color="red"
-                  title="确定删除这条记录吗？"
-                  @confirm="handleDelete(scope.row, index, scope.$index)"
-                >
-                  <el-button slot="reference" type="danger" size="mini"
-                    >删除</el-button
+                <div class="record-actions">
+                  <el-button
+                    v-if="canGetStatus(scope.row)"
+                    class="neu-button"
+                    size="mini"
+                    :loading="isStatusLoading(scope.row)"
+                    :disabled="isStatusLoading(scope.row)"
+                    @click="handleGetStatus(scope.row)"
                   >
-                </el-popconfirm>
-                <el-button
-                  v-if="canRepublish(scope.row)"
-                  type="warning"
-                  size="mini"
-                  class="mb8"
-                  @click="handleRepublish(scope.row)"
-                >
-                  重新发布
-                </el-button>
+                    获取状态
+                  </el-button>
+                  <el-popconfirm
+                    popper-class="neu-theme neu-popper"
+                    placement="top"
+                    confirm-button-text="删除"
+                    confirm-button-type="danger"
+                    cancel-button-text="取消"
+                    icon="el-icon-info"
+                    icon-color="var(--neu-danger)"
+                    title="确定删除这条记录吗？"
+                    @confirm="handleDelete(scope.row, index, scope.$index)"
+                  >
+                    <el-button slot="reference" class="neu-button neu-button--danger" size="mini">
+                      删除
+                    </el-button>
+                  </el-popconfirm>
+                  <el-button
+                    v-if="canRepublish(scope.row)"
+                    class="neu-button"
+                    size="mini"
+                    @click="handleRepublish(scope.row)"
+                  >
+                    重新发布
+                  </el-button>
+                </div>
               </template>
             </el-table-column>
           </el-table>
         </el-card>
       </template>
-    </div>
+    </section>
 
     <!-- 发布失败截图：点记录里的「失败 / 异常」次数打开 -->
     <el-dialog
@@ -145,6 +153,7 @@
       width="72%"
       top="6vh"
       append-to-body
+      custom-class="neu-theme neu-dialog"
     >
       <div v-loading="screenshotLoading" class="shot-body">
         <div v-if="screenshotPath" class="shot-path">{{
@@ -158,6 +167,7 @@
         />
         <el-alert
           v-else-if="screenshotError && !screenshotLoading"
+          class="shot-error"
           :title="screenshotError"
           type="warning"
           :closable="false"
@@ -171,10 +181,10 @@
         </div>
       </div>
       <div slot="footer">
-        <el-button size="mini" @click="openFailScreenshotExternally"
+        <el-button class="neu-button" size="mini" @click="openFailScreenshotExternally"
           >用系统看图打开</el-button
         >
-        <el-button type="primary" size="mini" @click="screenshotDialogVisible = false"
+        <el-button class="neu-button neu-button--primary" size="mini" @click="screenshotDialogVisible = false"
           >关闭</el-button
         >
       </div>
@@ -1034,101 +1044,199 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "@/styles/variables.scss";
-
-.toolbar {
-  margin-bottom: 16px;
-  padding: 16px 20px;
-  background: $cardBg;
-  border: 1px solid $borderColor;
-  border-radius: 4px;
+.video-manager-page {
+  max-width: var(--neu-workspace-width);
+  margin: 0 auto;
+  padding: 36px var(--neu-workspace-gutter) 56px;
 }
 
-.toolbar-inner {
+.page-header {
+  margin-bottom: 26px;
+}
+
+.page-title {
+  color: var(--neu-text);
+  font-size: 28px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.page-desc {
+  color: var(--neu-muted);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 22px;
+}
+
+.toolbar .el-button + .el-button,
+.record-actions .el-button + .el-button {
+  margin-left: 0;
+}
+
+.history {
+  margin-top: 32px;
+}
+
+.history-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-}
+  margin-bottom: 16px;
 
-.toolbar-left {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.toolbar-label {
-  font-size: 13px;
-  color: #909399;
-  margin-right: 4px;
-}
-
-.info-box {
-  min-height: 120px;
-}
-
-.record-card {
-  ::v-deep .el-card__body {
-    padding-top: 0;
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--neu-text);
   }
 }
 
-.mb8 {
-  margin-bottom: 8px;
+.history-empty {
+  margin: 0;
+  padding: 36px 20px;
+  color: var(--neu-muted);
+  text-align: center;
+  background: var(--neu-base);
+  border-radius: var(--neu-radius-panel);
+  box-shadow: var(--neu-recessed);
+}
+
+.record-card {
+  margin-bottom: 32px;
+
+  ::v-deep .el-card__header {
+    padding: 20px 22px 12px;
+    border-bottom: 0;
+    background: transparent;
+  }
+
+  ::v-deep .el-card__body {
+    padding: 0 14px 14px;
+    background: transparent;
+  }
 }
 
 .date-label {
-  color: #303133;
+  margin: 0;
+  font-size: 16px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--neu-text);
 }
 
-.status-row {
+.records-table {
+  color: var(--neu-text);
+  background: transparent;
+  border-radius: var(--neu-radius-control);
+
+  &::before {
+    display: none;
+  }
+
+  ::v-deep tr,
+  ::v-deep td.el-table__cell {
+    background-color: transparent;
+  }
+
+  ::v-deep th.el-table__cell {
+    color: var(--neu-muted);
+    background-color: transparent;
+    border-bottom: 1px solid var(--neu-line);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  ::v-deep td.el-table__cell {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--neu-line);
+  }
+
+  ::v-deep tbody tr:last-child > td.el-table__cell {
+    border-bottom: 0;
+  }
+
+  ::v-deep .el-table__row:hover > td.el-table__cell,
+  ::v-deep .el-table__row.hover-row > td.el-table__cell {
+    background-color: rgba(209, 217, 230, 0.45);
+  }
+
+  ::v-deep .el-table__cell .cell {
+    padding: 0 14px;
+  }
+
+  ::v-deep .el-tag {
+    color: var(--neu-muted);
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: var(--neu-recessed-xs);
+    font-weight: 500;
+  }
+
+  ::v-deep .el-tag--success {
+    color: var(--neu-teal-text);
+  }
+
+  ::v-deep .el-tag--danger {
+    color: var(--neu-danger-text);
+  }
+
+  ::v-deep .el-tag--warning {
+    color: var(--neu-amber-text);
+  }
+}
+
+.progress-row,
+.progress-detail,
+.record-actions {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 4px;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .progress-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
+  gap: 6px 12px;
+
+  & + .progress-row {
+    margin-top: 8px;
+  }
 }
 
-.progress-detail {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: 300px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+.pt-name {
+  font-weight: 500;
 }
 
 .progress-count {
+  color: var(--neu-muted);
   font-size: 12px;
-  color: #666;
-}
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 
-.progress-count.success {
-  color: #2e8b57;
-}
+  &.success {
+    color: var(--neu-teal-text);
+  }
 
-.progress-count.fail {
-  cursor: default;
-}
+  &.fail {
+    color: var(--neu-danger-text);
+  }
 
-/* 有失败截图的记录：次数可点，提示用户能回看当时的页面 */
-.progress-count.fail-clickable {
-  cursor: pointer;
-  text-decoration: underline dotted;
-  text-underline-offset: 3px;
-}
+  &.fail-clickable {
+    cursor: pointer;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
 
-.progress-count.fail-clickable:hover {
-  color: #f56c6c;
+    &:hover {
+      color: var(--neu-text);
+    }
+  }
 }
 
 .shot-body {
@@ -1141,30 +1249,25 @@ export default {
 .shot-path {
   margin-bottom: 8px;
   font-size: 12px;
-  color: #909399;
+  color: var(--neu-muted);
   word-break: break-all;
 }
 
 .shot-img {
   max-width: 100%;
-  border: 1px solid $borderColor;
-  border-radius: 4px;
+  border: 0;
+  border-radius: var(--neu-radius-control);
+  box-shadow: var(--neu-recessed);
 }
 
 .shot-empty {
   padding: 40px 0;
-  color: #909399;
   font-size: 13px;
+  color: var(--neu-muted);
 }
 
-.pt-name {
-  cursor: pointer;
-  width: 60%;
-  word-break: break-all;
-}
-
-.fail {
-  color: #c00;
-  cursor: pointer;
+.shot-error {
+  color: var(--neu-danger-text);
+  background: transparent;
 }
 </style>

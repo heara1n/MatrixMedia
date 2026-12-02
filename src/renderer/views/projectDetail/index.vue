@@ -885,7 +885,7 @@ export default async function (page, data, window, event) {
 .overview-list {
   margin: 0;
   padding-left: 20px;
-  color: #606266;
+  color: var(--neu-text);
   line-height: 1.8;
   font-size: 14px;
 }
@@ -893,14 +893,14 @@ export default async function (page, data, window, event) {
 .section-tip {
   margin: 0 0 12px;
   font-size: 13px;
-  color: #909399;
+  color: var(--neu-muted);
   line-height: 1.6;
 }
 
 .section-note {
   margin: 12px 0 0;
   font-size: 13px;
-  color: #e6a23c;
+  color: var(--neu-amber-text);
   line-height: 1.6;
 }
 
@@ -916,7 +916,7 @@ export default async function (page, data, window, event) {
   margin-bottom: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: #606266;
+  color: var(--neu-text);
 }
 
 .platform-table-label {
@@ -928,7 +928,7 @@ export default async function (page, data, window, event) {
   padding: 12px 14px;
   background-color: #1e1e1e;
   color: #d4d4d4;
-  border-radius: 4px;
+  border-radius: var(--neu-radius-control);
   font-size: 12px;
   line-height: 1.6;
   overflow-x: auto;
@@ -938,8 +938,8 @@ export default async function (page, data, window, event) {
 
 code {
   padding: 2px 6px;
-  background-color: #f0f2f5;
-  border-radius: 3px;
+  background-color: var(--neu-secondary);
+  border-radius: var(--neu-radius-control);
   font-size: 12px;
   color: #c7254e;
 }
@@ -956,8 +956,8 @@ code {
   h3 {
     margin: 0 0 10px;
     font-size: 16px;
-    color: #303133;
-    border-left: 4px solid #f56c6c;
+    color: var(--neu-text);
+    border-left: 4px solid var(--neu-danger);
     padding-left: 10px;
   }
 }

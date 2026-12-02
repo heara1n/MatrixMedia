@@ -92,7 +92,7 @@
               <p v-if="chromePath" class="chrome-path-detail">{{ chromePath }}</p>
             </el-form-item>
             <el-form-item>
-              <p class="section-tip" style="margin: 0; font-size: 12px; color: #909399;">
+              <p class="section-tip" style="margin: 0; font-size: 12px; color: var(--neu-muted);">
                 点击「自动检测」自动查找本机浏览器，或手动「选择」应用程序。配置后建议「测试连接」确认可用。
               </p>
             </el-form-item>
@@ -677,20 +677,20 @@ export default {
 .section-tip {
   margin: 0 0 12px;
   font-size: 13px;
-  color: #606266;
+  color: var(--neu-text);
   line-height: 1.6;
 }
 
 .section-danger-tip {
   margin: 0 0 12px;
   font-size: 13px;
-  color: #f56c6c;
+  color: var(--neu-danger-text);
   line-height: 1.6;
 }
 
 .section-muted {
   margin: 0;
-  color: #909399;
+  color: var(--neu-muted);
   font-size: 12px;
 }
 
@@ -718,13 +718,13 @@ export default {
 }
 
 .proxy-remove {
-  color: #f56c6c;
+  color: var(--neu-danger-text);
 }
 
 code {
-  background: #f4f4f5;
+  background: var(--neu-secondary);
   padding: 1px 6px;
-  border-radius: 3px;
+  border-radius: var(--neu-radius-control);
   font-size: 12px;
 }
 
@@ -739,19 +739,20 @@ code {
   align-items: center;
   gap: 8px;
   padding: 4px 12px;
-  background: #f0f9eb;
-  border: 1px solid #e1f3d8;
-  border-radius: 4px;
+  background: var(--neu-base);
+  box-shadow: var(--neu-recessed-xs);
+  border: 0;
+  border-radius: var(--neu-radius-control);
 }
 .chrome-app-name {
   font-weight: 500;
-  color: #67c23a;
+  color: var(--neu-teal-text);
   font-size: 14px;
 }
 .chrome-path-detail {
   margin: 6px 0 0;
   font-size: 11px;
-  color: #c0c4cc;
+  color: var(--neu-muted);
   word-break: break-all;
 }
 .chrome-test-row {
@@ -761,9 +762,9 @@ code {
   font-size: 13px;
 }
 .chrome-test-result.test-ok {
-  color: #67c23a;
+  color: var(--neu-teal-text);
 }
 .chrome-test-result.test-fail {
-  color: #f56c6c;
+  color: var(--neu-danger-text);
 }
 </style>

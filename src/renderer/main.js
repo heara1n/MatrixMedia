@@ -13,7 +13,6 @@ import "element-ui/lib/theme-chalk/index.css";
 import "./error";
 import "./icons";
 import "@/styles/index.scss";
-import "@/styles/dark-mode.scss";
 import "windi.css";
 
 const pinia = createPinia();

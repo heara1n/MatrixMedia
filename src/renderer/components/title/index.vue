@@ -1,12 +1,6 @@
 <!--  -->
 <template>
   <div class="window-title" v-if="!IsUseSysTitle && !IsWeb">
-    <!-- 软件logo预留位置 -->
-    <img
-      src="@/assets/icon.png"
-      style="width: 30px; height: 30px"
-      :style="{ marginLeft: !isNotMac ? 'auto' : '' }"
-    />
     <!-- 菜单栏位置 -->
     <div></div>
     <!-- 中间标题位置 -->
@@ -80,7 +74,7 @@
           }}</pre>
         </el-tab-pane>
         <el-tab-pane label="安装提示" name="installTips">
-          <div style="color: red">提示未知来源请手动允许安装！！</div>
+          <div style="color: var(--neu-danger-text)">提示未知来源请手动允许安装！！</div>
           <div>
             <el-image
               style="width: 50%"
@@ -333,7 +327,7 @@ export default {
   -webkit-app-region: drag;
   position: fixed;
   top: 0;
-  background: linear-gradient(to right, #0c3c78, #fff);
+  background: var(--neu-base);
   z-index: 99999;
   .title {
     text-align: center;
@@ -357,18 +351,18 @@ export default {
       -webkit-app-region: no-drag;
       height: 100%;
       width: 33.34%;
-      color: rgba(129, 129, 129, 0.6);
+      color: var(--neu-muted);
       .icon-size {
         width: 12px;
         height: 15px;
       }
     }
     .windows-icon-bg:hover {
-      background-color: rgba(182, 182, 182, 0.2);
-      color: #333;
+      background-color: var(--neu-secondary);
+      color: var(--neu-text);
     }
     .close-icon:hover {
-      background-color: rgba(232, 17, 35, 0.9);
+      background-color: var(--neu-danger);
       color: #fff;
     }
   }
@@ -380,17 +374,17 @@ export default {
 .version-update-summary {
   margin-bottom: 10px;
   font-size: 14px;
-  color: #303133;
+  color: var(--neu-text);
 
   .version-update-latest {
-    color: #f56c6c;
+    color: var(--neu-danger-text);
     font-weight: 600;
   }
 }
 .version-update-tip {
   margin-top: 10px;
   font-size: 12px;
-  color: #909399;
+  color: var(--neu-muted);
 }
 .release-notes-body {
   box-sizing: border-box;
@@ -403,10 +397,11 @@ export default {
   white-space: pre-wrap;
   word-break: break-word;
   text-align: left;
-  background: #f7f8fa;
-  border: 1px solid #e4e7ed;
-  border-radius: 4px;
-  color: #303133;
+  background: var(--neu-base);
+  box-shadow: var(--neu-recessed-sm);
+  border: 0;
+  border-radius: var(--neu-radius-control);
+  color: var(--neu-text);
   font-family: inherit;
 }
 </style>

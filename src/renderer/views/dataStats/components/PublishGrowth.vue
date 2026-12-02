@@ -153,15 +153,16 @@ export default {
 
 .last-sync {
   font-size: 12px;
-  color: #909399;
+  color: var(--neu-muted);
 }
 
 .growth-tip {
   font-size: 12px;
   line-height: 1.7;
-  color: #606266;
-  background: #f4f4f5;
-  border-radius: 4px;
+  color: var(--neu-text);
+  background: var(--neu-base);
+  box-shadow: var(--neu-recessed-sm);
+  border-radius: var(--neu-radius-control);
   padding: 8px 12px;
 }
 
@@ -182,11 +183,11 @@ export default {
   font-variant-numeric: tabular-nums;
 
   &.down {
-    color: #f56c6c;
+    color: var(--neu-danger-text);
   }
 
   &.muted {
-    color: #c0c4cc;
+    color: var(--neu-muted);
   }
 }
 
@@ -197,6 +198,6 @@ export default {
 
 .empty-text {
   font-size: 13px;
-  color: #909399;
+  color: var(--neu-muted);
 }
 </style>

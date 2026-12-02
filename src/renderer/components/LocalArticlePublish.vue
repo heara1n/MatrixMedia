@@ -158,7 +158,11 @@
             <span>{{ data.pt }}</span>
             <span
               class="login-state"
-              :style="{ color: data.loggedIn ? 'green' : 'red' }"
+              :style="{
+                color: data.loggedIn
+                  ? 'var(--neu-teal-text)'
+                  : 'var(--neu-danger-text)',
+              }"
             >
               <span v-if="data.loggedIn" class="login-ok" @click="reLogin(data)"
                 >登录√</span
@@ -788,7 +792,7 @@ export default {
 .file-name {
   display: inline-block;
   margin-left: 10px;
-  color: #606266;
+  color: var(--neu-text);
   word-break: break-all;
 }
 
@@ -796,7 +800,7 @@ export default {
   margin: 8px 0 0;
   font-size: 12px;
   line-height: 1.5;
-  color: #909399;
+  color: var(--neu-muted);
 }
 
 .article-form {

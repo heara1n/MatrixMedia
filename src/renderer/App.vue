@@ -11,6 +11,9 @@
 
 <script setup>
 import CHeader from "./components/title";
+
+// 全局新拟物主题挂在 body 上，append-to-body 的弹窗/下拉同样覆盖
+document.body.classList.add("neu-theme");
 </script>
 
 <style>

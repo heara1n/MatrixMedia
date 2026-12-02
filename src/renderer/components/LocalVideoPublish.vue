@@ -296,7 +296,11 @@
               </span>
               <span
                 class="platform-leaf-login"
-                :style="{ color: data.loggedIn ? 'green' : 'red' }"
+                :style="{
+                  color: data.loggedIn
+                    ? 'var(--neu-teal-text)'
+                    : 'var(--neu-danger-text)',
+                }"
               >
                 <span
                   v-if="data.loggedIn"
@@ -552,7 +556,7 @@
         </el-button>
         <span
           v-if="dirPath"
-          style="font-size: 13px; color: #606266; word-break: break-all"
+          style="font-size: 13px; color: var(--neu-text); word-break: break-all"
           >{{ dirPath }}</span
         >
       </div>
@@ -571,12 +575,12 @@
         <el-button size="small" type="text" @click="downloadBatchTemplate"
           >下载模版</el-button
         >
-        <span v-if="dirXlsxError" style="color: #f56c6c; font-size: 13px">{{
+        <span v-if="dirXlsxError" style="color: var(--neu-danger-text); font-size: 13px">{{
           dirXlsxError
         }}</span>
         <span
           v-else-if="dirXlsxRows.length"
-          style="font-size: 13px; color: #67c23a"
+          style="font-size: 13px; color: var(--neu-teal-text)"
           >已加载 {{ dirXlsxRows.length }} 条记录</span
         >
       </div>
@@ -632,7 +636,9 @@
           <template slot-scope="{ row }">
             <span
               :style="{
-                color: dirFileExists(row.fileName) ? '#67c23a' : '#f56c6c',
+                color: dirFileExists(row.fileName)
+                  ? 'var(--neu-teal-text)'
+                  : 'var(--neu-danger-text)',
               }"
             >
               {{ dirFileExists(row.fileName) ? "✓" : "✗" }}
@@ -2734,9 +2740,10 @@ export default {
   flex: 0 0 112px;
   width: 112px;
   height: 112px;
-  border: 1px solid #dcdfe6;
-  border-radius: 4px;
-  background: #fafafa;
+  border: 0;
+  border-radius: var(--neu-radius-control);
+  background: var(--neu-base);
+  box-shadow: var(--neu-raised-sm);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -2744,11 +2751,11 @@ export default {
   cursor: pointer;
 }
 .file-thumb:hover {
-  border-color: #409eff;
+  box-shadow: var(--neu-raised-hover);
 }
 .file-thumb .el-icon-upload {
   font-size: 48px;
-  color: #c0c4cc;
+  color: var(--neu-muted);
 }
 .file-thumb-video {
   width: 100%;
@@ -2762,13 +2769,13 @@ export default {
 }
 .file-name {
   font-size: 14px;
-  color: #303133;
+  color: var(--neu-text);
   word-break: break-all;
 }
 .file-tip {
   margin-top: 4px;
   font-size: 12px;
-  color: #909399;
+  color: var(--neu-muted);
 }
 .file-actions {
   margin-top: 4px;
@@ -2785,7 +2792,7 @@ export default {
 }
 .cover-name {
   font-size: 13px;
-  color: #606266;
+  color: var(--neu-text);
   max-width: 420px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2798,7 +2805,7 @@ export default {
   margin: 8px 0 0;
   font-size: 12px;
   line-height: 1.5;
-  color: #909399;
+  color: var(--neu-muted);
 }
 .video-form {
   margin-bottom: 16px;
@@ -2818,7 +2825,7 @@ export default {
 }
 .batch-statement-label {
   font-size: 13px;
-  color: #606266;
+  color: var(--neu-text);
 }
 .batch-statement-select {
   width: 200px;
@@ -2849,7 +2856,7 @@ export default {
 .platform-leaf-proxy {
   margin-right: 4px;
   font-size: 12px;
-  color: #409eff;
+  color: var(--neu-accent-text);
 }
 .platform-statement-row {
   width: 100%;
@@ -2872,7 +2879,7 @@ export default {
 }
 .attrs-entity-sub {
   margin-left: 8px;
-  color: #909399;
+  color: var(--neu-muted);
   font-size: 12px;
 }
 .attrs-product-id {
@@ -2883,7 +2890,7 @@ export default {
   margin-left: 6px;
 }
 .attrs-unsupported {
-  color: #909399;
+  color: var(--neu-muted);
   font-size: 12px;
 }
 :deep(.platform-statement-select .el-input) {

@@ -153,7 +153,7 @@ export default {
 
 .group-name {
   font-weight: 600;
-  color: #303133;
+  color: var(--neu-text);
 }
 
 .platform-cell {
@@ -174,7 +174,7 @@ export default {
 
 .total-label {
   font-weight: 600;
-  color: #303133;
+  color: var(--neu-text);
 }
 
 ::v-deep .clickable-row {
@@ -182,7 +182,7 @@ export default {
 }
 
 .platform-link {
-  color: #409eff;
+  color: var(--neu-accent-text);
 
   &:hover {
     text-decoration: underline;
@@ -193,16 +193,16 @@ export default {
   font-weight: 600;
 
   & > td {
-    background-color: #f0f4f8 !important;
+    background-color: var(--neu-secondary) !important;
   }
 
   .num {
-    color: #303133;
+    color: var(--neu-text);
   }
 }
 
 .empty-text {
   font-size: 13px;
-  color: #909399;
+  color: var(--neu-muted);
 }
 </style>

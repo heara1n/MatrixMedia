@@ -3,6 +3,7 @@
 @import "./transition.scss";
 @import "./element-ui.scss";
 @import "./sidebar.scss";
+@import "./neumorphism.scss";
 
 body {
   -moz-osx-font-smoothing: grayscale;
@@ -96,24 +97,24 @@ a:hover {
   margin: 0 0 8px;
   font-size: 22px;
   font-weight: 600;
-  color: #303133;
+  color: var(--neu-text);
 }
 
 .page-desc {
   margin: 0;
   font-size: 14px;
-  color: #606266;
+  color: var(--neu-muted);
   line-height: 1.6;
 }
 
 .section-card {
   margin-bottom: 16px;
-  border: 1px solid $borderColor;
+  border: 0;
 
   .el-card__header {
     padding: 14px 20px;
-    background-color: #fafafa;
-    border-bottom: 1px solid $borderColor;
+    background-color: transparent;
+    border-bottom: 0;
   }
 
   .el-card__body {
@@ -127,13 +128,13 @@ a:hover {
   justify-content: space-between;
   font-size: 16px;
   font-weight: 600;
-  color: #303133;
+  color: var(--neu-text);
 }
 
 .card-sub {
   font-size: 13px;
   font-weight: 400;
-  color: #909399;
+  color: var(--neu-muted);
 }
 
 .flex,
