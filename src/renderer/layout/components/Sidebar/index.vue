@@ -400,8 +400,34 @@ async function onGroupSortEnd() {
   flex: 1;
   min-height: 0;
   overflow-x: hidden;
-  overflow-y: scroll;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background-color: $menuBg;
+  padding: 6px 8px 12px;
+
+  // 细窄圆角滚动条：轨道透明，滑块半透明灰；悬停转为主题紫
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background-color: rgba(61, 68, 81, 0.28);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(109, 93, 252, 0.5);
+  }
 }
 
 .sidebar-groups {
@@ -409,7 +435,11 @@ async function onGroupSortEnd() {
 }
 
 .sidebar-group-row {
-  border-bottom: 1px solid $borderColor;
+  padding-bottom: 4px;
+
+  & + & {
+    margin-top: 4px;
+  }
 }
 
 .sidebar-group-ghost {

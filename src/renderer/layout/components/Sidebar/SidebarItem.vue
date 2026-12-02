@@ -153,14 +153,16 @@ export default {
 
 .menu-wrapper {
   ::v-deep .el-submenu__title {
-    height: 40px;
-    line-height: 40px;
+    height: 38px;
+    line-height: 38px;
+    border-radius: 12px;
     background-color: transparent;
     color: $menuText;
     font-weight: 600;
     display: flex;
     align-items: center;
-    padding-right: 12px !important;
+    padding: 0 12px 0 10px !important;
+    transition: background-color 0.16s ease;
 
     &:hover {
       background-color: $menuHover;
@@ -174,8 +176,12 @@ export default {
   }
 
   ::v-deep .el-menu-item {
-    padding: 0 16px 0 28px !important;
+    margin: 1px 0;
+    padding: 0 12px 0 26px !important;
+    border-radius: 12px;
     color: $menuText;
+    transition: background-color 0.16s ease, color 0.16s ease,
+      box-shadow 0.16s ease;
 
     &:hover {
       background-color: $menuHover;
@@ -184,6 +190,8 @@ export default {
     &.is-active {
       background-color: $menuActiveBg;
       color: $primaryColor;
+      font-weight: 600;
+      box-shadow: var(--neu-recessed-xs);
     }
   }
 }
@@ -221,11 +229,15 @@ export default {
   ::v-deep .el-menu-item {
     height: 40px;
     line-height: 40px;
-    padding: 0 16px !important;
+    margin: 1px 0;
+    padding: 0 12px !important;
+    border-radius: 12px;
     color: $menuText;
     font-weight: 600;
     display: flex;
     align-items: center;
+    transition: background-color 0.16s ease, color 0.16s ease,
+      box-shadow 0.16s ease;
 
     &:hover {
       background-color: $menuHover;
@@ -234,6 +246,7 @@ export default {
     &.is-active {
       background-color: $menuActiveBg;
       color: $primaryColor;
+      box-shadow: var(--neu-recessed-xs);
     }
   }
 }

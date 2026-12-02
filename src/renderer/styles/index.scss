@@ -77,7 +77,15 @@ a:hover {
   flex: 1;
   min-height: 0;
   overflow-x: hidden;
-  overflow-y: scroll;
+  overflow-y: auto;
+  /* 内容区滚动条隐藏：滚轮 / 键盘仍可滚动，只是不显示滚动条与滑块位置 */
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
 }
 
 .page-shell {
