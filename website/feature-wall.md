@@ -6,7 +6,6 @@ description: 矩媒 MatrixMedia 需求墙——提交你希望支持的平台与
 # 社区 · 需求墙
 
 <div class="community-tabs">
-  <a href="/community" class="community-tab">打开统计</a>
   <a href="/feature-wall" class="community-tab community-tab-active">需求墙</a>
 </div>
 

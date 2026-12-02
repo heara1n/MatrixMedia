@@ -15,8 +15,7 @@
  * Token 来源优先级（与遥测一致）：
  *   1. 环境变量 MATRIXMEDIA_GIST_TOKEN
  *   2. scripts/telemetry-secret.json（gitignored）
- *   3. src/main/services/telemetrySecret.generated.js（构建期生成，gitignored）
- *   4. ~/.matrixmedia/gist-token
+ *   3. ~/.matrixmedia/gist-token
  *
  * 用法：
  *   node scripts/sync-requirements.js          # 同步并写入
@@ -53,26 +52,6 @@ function readTelemetrySecretJson() {
   }
 }
 
-function readGeneratedSecret() {
-  try {
-    const p = path.join(
-      ROOT,
-      "src",
-      "main",
-      "services",
-      "telemetrySecret.generated.js"
-    );
-    const src = fs.readFileSync(p, "utf8");
-    const grab = (k) => {
-      const m = src.match(new RegExp(`${k}\\s*=\\s*"([^"]*)"`));
-      return m ? m[1] : "";
-    };
-    return { gistId: grab("GIST_ID"), gistToken: grab("GIST_TOKEN") };
-  } catch {
-    return {};
-  }
-}
-
 function readTokenFile() {
   try {
     const p = path.join(os.homedir(), ".matrixmedia", "gist-token");
@@ -83,18 +62,13 @@ function readTokenFile() {
 
 function getConfig() {
   const local = readTelemetrySecretJson();
-  const generated = readGeneratedSecret();
   return {
     gistId:
-      readEnv("MATRIXMEDIA_GIST_ID") ||
-      local.gistId ||
-      generated.gistId ||
-      DEFAULT_GIST_ID,
+      readEnv("MATRIXMEDIA_GIST_ID") || local.gistId || DEFAULT_GIST_ID,
     token:
       readEnv("MATRIXMEDIA_GIST_TOKEN") ||
       local.gistToken ||
       local.gist_token ||
-      generated.gistToken ||
       readTokenFile(),
   };
 }
@@ -172,7 +146,7 @@ async function main() {
   const { gistId, token } = getConfig();
   if (!token) {
     throw new Error(
-      "未找到 Gist Token（env MATRIXMEDIA_GIST_TOKEN / scripts/telemetry-secret.json / telemetrySecret.generated.js / ~/.matrixmedia/gist-token）"
+      "未找到 Gist Token（env MATRIXMEDIA_GIST_TOKEN / scripts/telemetry-secret.json / ~/.matrixmedia/gist-token）"
     );
   }
 

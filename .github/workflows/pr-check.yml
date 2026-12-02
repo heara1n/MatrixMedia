@@ -17,9 +17,6 @@ jobs:
           node-version: "20.15.1"
       - name: Install dependencies
         run: yarn
-      # 部分被测模块引用 telemetrySecret.generated.js（gitignore 的本地生成物）
-      - name: Generate telemetry secret
-        run: node scripts/gen-telemetry-secret.js
       - name: Run unit tests
         run: |
           set -e

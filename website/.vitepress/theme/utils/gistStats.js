@@ -13,11 +13,7 @@
 
 export const GIST_OWNER = "hanliang97";
 export const GIST_ID = "9bd67e622baa655abf30cc151f0fcf5a";
-export const OPENS_FILE = "events.json";
 export const REQ_FILE = "requirements.json";
-// 累计打开总数（{ total, updated }），由 Electron 端上报时 +1，
-// 不受 events.json 只保留最近 5000 条的影响
-export const META_FILE = "meta.json";
 
 const RAW_BASE = `https://gist.githubusercontent.com/${GIST_OWNER}/${GIST_ID}/raw`;
 const API_URL = `https://api.github.com/gists/${GIST_ID}`;
@@ -78,7 +74,7 @@ async function fetchApi(file) {
 
 /**
  * 读取 gist 中的任意 JSON 文件（数组或对象均可）。
- * @param {string} file 文件名，如 events.json / meta.json
+ * @param {string} file 文件名，如 requirements.json / meta.json
  * @param {{force?: boolean}} [opts] force=true 时跳过新鲜缓存强制刷新
  * @returns {Promise<{data: any, updatedAt: string, stale: boolean, error: string}>}
  *   data 为解析后的 JSON；文件不存在或解析失败时为 null（error 为空表示"文件确实不存在"）
@@ -140,7 +136,7 @@ export async function loadGistFile(file, opts = {}) {
 
 /**
  * 读取 gist 中某个事件文件。
- * @param {string} file 文件名，如 events.json
+ * @param {string} file 文件名，如 requirements.json
  * @param {{force?: boolean}} [opts] force=true 时跳过新鲜缓存强制刷新
  * @returns {Promise<{events: any[], updatedAt: string, stale: boolean, error: string}>}
  */
@@ -152,27 +148,6 @@ export async function loadGistEvents(file, opts = {}) {
     updatedAt: res.updatedAt,
     stale: res.stale,
     error: res.error,
-  };
-}
-
-/**
- * 读取累计打开总数（meta.json 的 total 字段）。
- * 老数据没有 meta.json 或字段缺失时返回 total: null，调用方回退用事件数组长度。
- * @param {{force?: boolean}} [opts]
- * @returns {Promise<{total: number|null, updatedAt: string, stale: boolean, error: string}>}
- */
-export async function loadTotalOpens(opts = {}) {
-  const res = await loadGistFile(META_FILE, opts);
-  const d = res.data;
-  const total =
-    d && typeof d === "object" && !Array.isArray(d) && Number.isFinite(d.total)
-      ? d.total
-      : null;
-  return {
-    total,
-    updatedAt: res.updatedAt,
-    stale: res.stale,
-    error: total === null ? res.error || "" : "",
   };
 }
 

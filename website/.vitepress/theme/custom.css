@@ -30,7 +30,7 @@
   height: auto;
 }
 
-/* 社区页顶部 tab 导航（打开统计 / 需求墙） */
+/* 社区页顶部 tab 导航 */
 .community-tabs {
   display: flex;
   gap: 10px;

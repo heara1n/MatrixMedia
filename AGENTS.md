@@ -112,7 +112,6 @@ node scripts/test-<name>.js
 3. **Puppeteer 注入的 JS 会被打包压缩**，避免在生产代码里依赖闭包变量名；参考 `fix(bjh)` 提交记录里的「三连击 + Ctrl/Cmd+A + Backspace」模式。
 4. **argv 判断逻辑**在 `src/main/cli/detectArgv.js`，新增 CLI 子命令要同步新增 `parse<Xxx>Args.js` 并更新 `docs/cli.md`。
 5. **不要直接改 `dist/`**：那是构建产物。
-6. **`telemetrySecret.generated.js` 由 `scripts/gen-telemetry-secret.js` 生成**，已在 `.gitignore`，不要提交。
 
 ## 测试 / 验证流程
 
