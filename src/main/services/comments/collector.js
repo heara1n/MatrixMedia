@@ -66,7 +66,7 @@ async function loadAndCheck(win, meta, landing) {
   ]);
   const finalUrl = win.webContents.getURL();
   if (meta.loginUrlPattern && meta.loginUrlPattern.test(finalUrl)) {
-    const err = new Error("登录态已失效，请先在「媒体平台管理」重新登录");
+    const err = new Error("登录态已失效，请先在「平台管理」重新登录");
     err.code = "NOT_LOGGED_IN";
     throw err;
   }

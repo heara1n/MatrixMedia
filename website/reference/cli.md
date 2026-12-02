@@ -220,7 +220,7 @@ electron . cli publish-article -p juejin --phone 13800138000 -t "文章标题" -
 | `cli stats-work -p <平台> --phone <分组> --title <标题>` | 按完整标题查询某个视频的发布数据（含发布时间） |
 
 - 平台参数支持短码：`dy` `sph` `blbl` `bjh` `tt` `ks` `xhs` 或中文名
-- `--phone` 为分组名（与 GUI「媒体平台管理」中的分组一致）
+- `--phone` 为分组名（与 GUI「平台管理」中的分组一致）
 - 输出 JSON（含 `success` 字段）；`stats-sync` 需该分组此平台已在 GUI 登录
 - 数据存于 `<userData>/data-stats/<分组>/<平台>/`，与 GUI「账号数据」页共享
 

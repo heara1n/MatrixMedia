@@ -88,7 +88,7 @@ export default {
   },
   computed: {
     tooltip() {
-      return `根据已填写的名称/标题/简介，用 AI 生成${KIND_LABEL[this.kind] || ""}（在「项目详情 → AI 设置」配置 API Key）`;
+      return `根据已填写的名称/标题/简介，用 AI 生成${KIND_LABEL[this.kind] || ""}（在「设置 → AI 设置」配置 API Key）`;
     },
     currentProviderId() {
       if (this.providers.some((p) => p.id === this.selectedProviderId)) return this.selectedProviderId;

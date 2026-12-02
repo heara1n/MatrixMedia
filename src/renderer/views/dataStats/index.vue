@@ -114,7 +114,7 @@ export default {
       if (this.syncing) return;
       const accounts = buildCollectAccounts();
       if (!accounts.length) {
-        this.$message.warning("没有可统计的账号，请先在「媒体平台管理」添加并登录");
+        this.$message.warning("没有可统计的账号，请先在「平台管理」添加并登录");
         return;
       }
       this.syncing = true;

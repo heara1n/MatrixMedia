@@ -123,8 +123,8 @@ const renameOld = ref("");
 const renameNew = ref("");
 const renaming = ref(false);
 
-// 分组下拉选项：只取媒体平台管理模块的分组路由并去重。
-// permissionStore.routers 同时包含「媒体平台管理」(/accountManager/<组>)
+// 分组下拉选项：只取平台管理模块的分组路由并去重。
+// permissionStore.routers 同时包含「平台管理」(/accountManager/<组>)
 // 与「账号数据」(/data-stats/group/<组>) 两套同键路由，直接 map 会导致
 // 重命名下拉里同一分组出现两次。
 const groupOptions = computed(() => {
@@ -226,7 +226,7 @@ async function confirmRenameGroup() {
 
 const isCollapse = computed(() => !sidebarStatus.opened);
 
-// 「分组列表 / 拖动排序」头部只在媒体平台管理模块显示，账号数据模块不显示
+// 「分组列表 / 拖动排序」头部只在平台管理模块显示，账号数据模块不显示
 const showGroupHead = computed(
   () => useAppStore().isRoute === "accountManager"
 );

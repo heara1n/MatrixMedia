@@ -172,7 +172,7 @@ cd mcp && npm install && npm run build
 
 | 参数       | 必填 | 说明                                                         |
 | ---------- | ---- | ------------------------------------------------------------ |
-| `phone`    | 是   | 分组名（GUI「媒体平台管理」中的分组）                        |
+| `phone`    | 是   | 分组名（GUI「平台管理」中的分组）                        |
 | `platform` | 是   | `dy` / `sph` / `blbl` / `bjh` / `tt` / `ks` / `xhs`          |
 
 ### sync_account_stats

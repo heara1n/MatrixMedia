@@ -18,7 +18,7 @@ export const getAccountStatsTool: Tool = {
   inputSchema: {
     type: 'object',
     properties: {
-      phone: { type: 'string', description: 'Account group name (媒体平台管理中的分组名)' },
+      phone: { type: 'string', description: 'Account group name (平台管理中的分组名)' },
       platform: { type: 'string', enum: PLATFORM_ENUM, description: 'Platform code' },
     },
     required: ['phone', 'platform'],

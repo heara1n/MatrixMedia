@@ -22,7 +22,7 @@ export const listCommentsTool: Tool = {
   inputSchema: {
     type: 'object',
     properties: {
-      phone: { type: 'string', description: 'Account group name (媒体平台管理中的分组名)' },
+      phone: { type: 'string', description: 'Account group name (平台管理中的分组名)' },
       platform: { type: 'string', enum: COMMENTS_PLATFORM_ENUM, description: 'dy=抖音 ks=快手 sph=视频号' },
       limit: { type: 'number', description: 'Max comments to return (default 200)' },
       work: { type: 'string', description: 'Optional filter: work title (substring) or workId' },

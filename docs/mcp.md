@@ -200,7 +200,7 @@ MCP Server 按以下顺序寻找 MatrixMedia：环境变量 `MATRIXMEDIA_BIN`（
 | `get_work_stats` | 按完整标题查视频发布数据（含发布时间、互动数据）：`{phone, platform, title}` |
 
 - `platform` 取值：`dy` `sph` `blbl` `bjh` `tt` `ks` `xhs`
-- `phone` 为分组名（GUI「媒体平台管理」中的分组）
+- `phone` 为分组名（GUI「平台管理」中的分组）
 - 数据来自本地快照；没有数据时先调 `sync_account_stats`
 
 ## 评论互动工具（Comment Tools）
@@ -211,7 +211,7 @@ MCP Server 按以下顺序寻找 MatrixMedia：环境变量 `MATRIXMEDIA_BIN`（
 | `reply_comment` | 回复评论或对作品发顶层评论（写操作，confirm 门控）：`{phone, platform, content, comment_id?, work_id?, work_title?, match_content?, root_comment_id?, confirm?}` |
 
 - `platform` 取值：`dy` `ks` `sph`（抖音 / 快手 / 视频号）
-- `phone` 为分组名（GUI「媒体平台管理」中的分组），账号需已在 GUI 登录
+- `phone` 为分组名（GUI「平台管理」中的分组），账号需已在 GUI 登录
 - 底层 CLI：`cli comments` / `cli comments-reply`。若已安装桌面端还不包含评论子命令，可让 MCP 走源码树：`MATRIXMEDIA_BIN` 指向 `mcp/mm-dev-bin.sh`（包装脚本，把 CLI 调用转发到源码树 electron）
 - **安全设计**：`reply_comment` 默认 `confirm=false` 为 dry-run——只校验目标评论/作品存在，不发送任何内容；`confirm=true` 才真发，且单次调用只发 1 条。请仅在人工核准回复文案后使用 `confirm=true`。每次调用（含 dry-run）都会追加台账 `<userData>/comments/<分组>/<平台>/reply-log.jsonl`
 - dy/ks 通过 `match_content`（目标评论原文）在评论管理页 DOM 定位；sph 通过 `comment_id` + `work_id`/`work_title` 走助手接口

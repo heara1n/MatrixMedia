@@ -32,9 +32,9 @@ export const constantRouterMap = [
     children: [
       {
         path: "",
-        name: "项目详情",
+        name: "设置",
         component: () => import("@/views/projectDetail/index"),
-        meta: { noSlide: true, title: "项目详情" },
+        meta: { noSlide: true, title: "设置" },
       },
     ],
   },

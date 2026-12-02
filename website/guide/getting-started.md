@@ -87,7 +87,7 @@ matrixmedia cli publish --help
 2. 在侧栏各平台完成账号登录
 3. 使用本地视频发布 / 批量设置进行矩阵分发
 
-打开应用后可在「项目详情」页查看 HTTP / MCP / CLI 接入说明。
+打开应用后可在「设置」页查看 HTTP / MCP / CLI 接入说明。
 
 ## 命令行（CLI）
 

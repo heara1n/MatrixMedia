@@ -72,7 +72,7 @@ ${usage}
 
 选项:
   -p, --platform <id>   平台：dy|抖音、sph|视频号、blbl|哔哩哔哩、bjh|百家号、tt|头条、ks|快手、xhs|小红书
-      --phone <id>      分组名（与 GUI「媒体平台管理」里的分组一致）
+      --phone <id>      分组名（与 GUI「平台管理」里的分组一致）
       --title <标题>    仅 stats-work：完整视频标题
       --json            以 JSON 输出（默认即 JSON，便于脚本消费）
   -h, --help            显示本帮助

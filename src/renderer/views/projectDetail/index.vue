@@ -1,7 +1,7 @@
 <template>
   <div class="page-shell project-detail">
     <div class="page-header">
-      <h1 class="page-title">项目详情</h1>
+      <h1 class="page-title">设置</h1>
       <p class="page-desc">
         矩媒 MatrixMedia v{{ appVersion }} —
         多平台视频矩阵发布与批量分发工具（Electron + CLI + HTTP + MCP）
@@ -820,7 +820,7 @@ export default async function (page, data, window, event) {
     };
   },
   watch: {
-    // 发布页「AI 生成 → 去配置」会带 ?tab=ai 跳过来；已在项目详情页时组件不会重建，需监听切换
+    // 发布页「AI 生成 → 去配置」会带 ?tab=ai 跳过来；已在设置页时组件不会重建，需监听切换
     "$route.query.tab"(v) {
       if (["docs", "dev", "ai"].includes(v)) this.activeTab = v;
     },

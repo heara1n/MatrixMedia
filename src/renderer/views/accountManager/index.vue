@@ -2,7 +2,7 @@
   <div class="page-shell account-manager-page">
     <div class="page-header account-header">
       <div class="account-header-main">
-        <h1 class="page-title">媒体平台管理</h1>
+        <h1 class="page-title">平台管理</h1>
         <p class="page-desc">管理账号的平台登录、发布默认项与代理配置</p>
       </div>
       <div class="account-header-actions">

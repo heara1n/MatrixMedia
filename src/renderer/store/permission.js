@@ -41,7 +41,7 @@ function ensureGetCookieDoneListener() {
  * 拉取账号数据，失败自动重试。
  *
  * 窗口刚启动时内置服务（30088）可能尚未就绪，首次请求会失败；
- * 不重试会导致读到空列表、整个会话都无法进入媒体平台管理。
+ * 不重试会导致读到空列表、整个会话都无法进入平台管理。
  * 统一走 dataRequest（自动附内置服务令牌），重试只是包在它外面。
  */
 function fetchAccountsWithRetry(retryLeft = 10, intervalMs = 800) {
@@ -152,7 +152,7 @@ function addFetchRoute(routes) {
         sortedRoutes.forEach((route) => {
           routes.push(route);
         });
-        // 数据统计模块：与媒体平台管理同源的「分组 → 平台」二级导航（顺序一致）
+        // 数据统计模块：与平台管理同源的「分组 → 平台」二级导航（顺序一致）
         sortedRoutes.forEach((route) => {
           const phone = route.meta && route.meta.phone;
           if (!phone) return;

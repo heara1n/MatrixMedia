@@ -173,7 +173,7 @@ export function createAiKeyStore({ filePath, safeStorage = null, fileSystem = fs
       const p = data.providers.find((x) => x.id === targetId);
       if (!p) {
         throw new Error(
-          data.providers.length ? "所选 AI 配置不存在" : "还没有配置 AI 接口，请先到「项目详情 → AI 设置」添加 API Key"
+          data.providers.length ? "所选 AI 配置不存在" : "还没有配置 AI 接口，请先到「设置 → AI 设置」添加 API Key"
         );
       }
       const apiKey = decodeKey(p.key);

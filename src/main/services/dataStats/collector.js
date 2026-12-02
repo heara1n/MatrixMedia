@@ -87,7 +87,7 @@ async function collectAccount({ partition, platform, timeoutMs = 120000 }) {
     // 登录态检测：被重定向到登录页则直接判定未登录
     const finalUrl = win.webContents.getURL();
     if (adapter.loginUrlPattern && adapter.loginUrlPattern.test(finalUrl)) {
-      const err = new Error("登录态已失效，请先在「媒体平台管理」重新登录");
+      const err = new Error("登录态已失效，请先在「平台管理」重新登录");
       err.code = "NOT_LOGGED_IN";
       throw err;
     }

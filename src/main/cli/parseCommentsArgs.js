@@ -118,7 +118,7 @@ ${usage}
 
 选项:
   -p, --platform <id>   平台：dy|抖音、ks|快手、sph|视频号
-      --phone <id>      分组名（与 GUI「媒体平台管理」里的分组一致）
+      --phone <id>      分组名（与 GUI「平台管理」里的分组一致）
       --url <url>       probe：自定义落地页；comments：覆盖采集落地页（调试）
       --click <文本,…>  仅 probe：加载后依次点击的导航文本（SPA 菜单跳转）
       --wait <ms>       仅 probe：dump 前额外等待

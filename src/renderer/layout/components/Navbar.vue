@@ -9,13 +9,22 @@
       >
         <el-menu-item index="/data-stats">账号数据</el-menu-item>
         <el-menu-item index="/video-manager">视频管理</el-menu-item>
-        <el-menu-item :index="mediaMenuItemIndex">媒体平台管理</el-menu-item>
-        <el-menu-item index="/project-detail">项目详情</el-menu-item>
+        <el-menu-item :index="mediaMenuItemIndex">平台管理</el-menu-item>
       </el-menu>
       <div class="account-actions">
         <el-button class="neu-button" size="small" @click="showDialog = true">
           添加媒体账号
         </el-button>
+        <el-tooltip content="设置" placement="bottom" :open-delay="300">
+          <el-button
+            class="neu-button settings-entry"
+            :class="{ 'is-active': activeIndex === '/project-detail' }"
+            size="small"
+            icon="el-icon-setting"
+            aria-label="设置"
+            @click="openSettings"
+          />
+        </el-tooltip>
       </div>
     </div>
     <el-dialog
@@ -211,6 +220,10 @@ export default {
       }
       this.applyIsRouteFromPath(index);
     },
+    openSettings() {
+      if (this.$route.path === "/project-detail") return;
+      this.$router.push("/project-detail").catch(() => {});
+    },
     /**
      * 新增账号（新分组模型）：
      *   - 分组只是容器，同一分组可加多个同平台账号；
@@ -404,6 +417,27 @@ export default {
     align-items: center;
     margin-left: 16px;
     flex-shrink: 0;
+  }
+
+  // 设置入口：图标按钮，位于「添加媒体账号」右侧
+  .settings-entry {
+    width: 32px;
+    height: 32px;
+    margin-left: 10px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 17px;
+    color: var(--neu-muted);
+
+    &:hover,
+    &:focus {
+      color: var(--neu-accent-text);
+    }
+
+    &.is-active {
+      color: var(--neu-accent-text);
+      box-shadow: var(--neu-recessed-sm);
+    }
   }
 }
 
