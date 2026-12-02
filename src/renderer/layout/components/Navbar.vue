@@ -12,9 +12,15 @@
         <el-menu-item :index="mediaMenuItemIndex">平台管理</el-menu-item>
       </el-menu>
       <div class="account-actions">
-        <el-button class="neu-button" size="small" @click="showDialog = true">
-          添加媒体账号
-        </el-button>
+        <el-tooltip content="添加媒体账号" placement="bottom" :open-delay="300">
+          <el-button
+            class="neu-button add-account-entry"
+            size="small"
+            icon="el-icon-plus"
+            aria-label="添加媒体账号"
+            @click="showDialog = true"
+          />
+        </el-tooltip>
         <el-tooltip content="设置" placement="bottom" :open-delay="300">
           <el-button
             class="neu-button settings-entry"
@@ -419,11 +425,11 @@ export default {
     flex-shrink: 0;
   }
 
-  // 设置入口：图标按钮，位于「添加媒体账号」右侧
+  // 右侧图标按钮：添加账号（+）与设置（齿轮）
+  .add-account-entry,
   .settings-entry {
     width: 32px;
     height: 32px;
-    margin-left: 10px;
     padding: 0;
     border-radius: 50%;
     font-size: 17px;
@@ -433,6 +439,10 @@ export default {
     &:focus {
       color: var(--neu-accent-text);
     }
+  }
+
+  .settings-entry {
+    margin-left: 10px;
 
     &.is-active {
       color: var(--neu-accent-text);
@@ -448,9 +458,9 @@ export default {
   box-shadow: 0 5px 12px rgba(184, 188, 194, 0.55);
 
   .top-right {
-    max-width: var(--neu-workspace-width);
-    padding: 0 var(--neu-workspace-gutter);
-    margin: 0 auto;
+    max-width: none;
+    padding: 0 20px;
+    margin: 0;
     background-color: transparent;
   }
 
